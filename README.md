@@ -1,6 +1,6 @@
 # FinFolk datasets
 
-Source repository: https://github.com/hoebat/finfolk-datasets (`origin/main`). See [HOSTING.md](HOSTING.md) for Netlify deployment and hosting migration details. GitHub pushes alone do not deploy the website.
+Source repository: https://github.com/hoebat/finfolk-datasets (`origin/main`). See [HOSTING.md](HOSTING.md) for Netlify deployment and hosting details. GitHub pushes alone do not deploy the website.
 
 Production catalogue for datasets.finfolk.com.au, organised by state and territory. This service publishes reviewed records and a versioned read-only JSON API. Admin editing is not enabled: the Atelier prototype retains its local proposals until a Git-backed administration workflow is implemented.
 
@@ -23,7 +23,7 @@ Setup fetches only the pinned catalogue metadata and one bounded Git LFS object 
 
 Clone `https://github.com/hoebat/finfolk-app` beside this checkout as `finfolk-atelier`, check out the commit in `data-release.json`, and run `git lfs pull --include=design-board/assets/datasets/catalogue.json`. Then run `npm run build` and `npm test`. Alternatively pass an explicit data checkout to `node scripts/build.mjs /absolute/data/checkout`. Node 22+; no runtime dependencies.
 
-To update data, commit and push the LFS object in the data repository, update the pinned release here, rebuild, test, then publish through Sites. Source belongs in this repository; generated `dist` is excluded from Git and packaged as the deployment artifact.
+To update data, commit and push the LFS object in the data repository, update the pinned release here, rebuild, test, then deploy through the Netlify workflow in HOSTING.md. Source belongs in this repository; generated `dist` is excluded from Git and packaged as the deployment artifact.
 
 ## API
 

@@ -32,4 +32,4 @@ Then visit `http://127.0.0.1:8786` locally. Choose another local forwarding port
 
 After pulling later changes, run `npm run setup` again if `data-release.json` changes. Run `npm run build` and `npm test` for ordinary code changes.
 
-Production remains on Sites at https://datasets.finfolk.com.au. Pushing GitHub source or running setup does not deploy it. Read `HANDOFF.md` and the Sites skill before publishing. Source data remains authoritative in Git LFS; checked-out caches and deployment bundles are reproducible copies.
+Production is hosted on Netlify at https://datasets.finfolk.com.au. Pushing GitHub source or running setup does not deploy it. Use `HOSTING.md` and the Netlify deployment workflow. Source data remains authoritative in Git LFS; checked-out caches and deployment bundles are reproducible copies.

@@ -1,4 +1,8 @@
 # FinFolk datasets agent handoff
+> Historical handoff: production moved to Netlify on 24 November 2026. See
+> `HOSTING.md` for the active project, deployment and domain configuration.
+> The Sites production instructions and record counts below describe older releases.
+
 
 Updated 8 November 2026, Australia/Melbourne.
 
