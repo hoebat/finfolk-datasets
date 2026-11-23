@@ -1,0 +1,11 @@
+import {execFileSync} from 'node:child_process';
+import {mkdirSync,writeFileSync,readFileSync,copyFileSync,rmSync} from 'node:fs';
+import {loadMapReleases} from './map-releases.mjs';
+import {largeMapAssets} from '../src/large-map-assets.mjs';
+execFileSync(process.execPath,['scripts/build.mjs'],{stdio:'inherit'});
+rmSync('dist/public',{recursive:true,force:true});mkdirSync('dist/public',{recursive:true});mkdirSync('dist/netlify',{recursive:true});
+for(const name of ['index.html','styles.css','app.js','appearance.js','finfolk-wordmark.svg','finfolk-mark.svg','finfolk-icon.svg'])copyFileSync('src/'+name,'dist/public/'+name);
+const assets=largeMapAssets(loadMapReleases());
+writeFileSync('dist/netlify/large-assets.js','export const assets='+JSON.stringify(assets)+';\n');
+writeFileSync('dist/public/hosting.json',JSON.stringify({provider:'netlify',sourceCommit:process.env.COMMIT_REF||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()}));
+console.log('Netlify: static catalogue, dataset function and '+Object.keys(assets).length+' large-file edge routes.');
