@@ -33,3 +33,17 @@ test('publisher imagery accepts bounded export parameters and preserves legend v
  query.set('size','100000,600');assert.equal((await mapProviderResponse(request('vic/export?'+query))).status,404);
  const legend={layers:[{layerId:13,legend:[{imageData:'aGVsbG8=',label:'2 m'}]}]};const result=await mapProviderResponse(request('vic/legend?f=json'),async()=>Response.json(legend));assert.deepEqual(await result.json(),legend);
 });
+
+test('current OpenFreeMap backup descriptor and its versioned vector tiles remain on the gateway',async()=>{
+ const source='https://tiles.openfreemap.org/backup_planet';
+ const style=await mapProviderResponse(request('openfreemap/styles/liberty'),async()=>Response.json({version:8,sources:{openmaptiles:{type:'vector',url:source}}}));
+ const descriptor=(await style.json()).sources.openmaptiles.url;
+ assert.equal(descriptor,base+'openfreemap/backup_planet');
+ const tilejson=await mapProviderResponse(new Request(descriptor),async(url,init)=>{assert.equal(url,source);assert.equal(init.method,'GET');return Response.json({tilejson:'3.0.0',tiles:[source+'/20261122_124456_pt/{z}/{x}/{y}.pbf'],attribution:'OpenStreetMap contributors'});});
+ assert.equal(tilejson.status,200);const data=await tilejson.json();assert.equal(data.tiles[0],base+'openfreemap/backup_planet/20261122_124456_pt/{z}/{x}/{y}.pbf');assert.equal(data.attribution,'OpenStreetMap contributors');
+ const path=data.tiles[0].replace('{z}','4').replace('{x}','8').replace('{y}','9');
+ const bytes=new Uint8Array([26,3,0,255]);
+ const tile=await mapProviderResponse(new Request(path),async(url)=>{assert.equal(url,source+'/20261122_124456_pt/4/8/9.pbf');return new Response(bytes,{headers:{'Content-Type':'application/x-protobuf'}});});
+ assert.equal(tile.status,200);assert.deepEqual(new Uint8Array(await tile.arrayBuffer()),bytes);
+ for(const invalid of ['backup_planet/private','backup_planet/20261122_124456_pt/4/8/9.png','other_planet'])assert.equal((await mapProviderResponse(request('openfreemap/'+invalid),()=>assert.fail('Unexpected upstream'))).status,404);
+});

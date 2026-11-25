@@ -27,8 +27,8 @@ function targetFor(url){
   return {provider,url:(provider==='nsw'?NSW:VIC)+path+'?'+query,metadata:path==='legend'};
  }
  if(provider==='openfreemap'){
-  const metadata=path==='styles/liberty'||path==='planet';
-  const allowed=metadata||/^sprites\/[a-zA-Z0-9_-]+\/[a-zA-Z0-9_@.-]+\.(json|png)$/.test(path)||/^fonts\/[^/]+\/\d+-\d+\.pbf$/.test(path)||/^planet\/[a-zA-Z0-9_.-]+\/\d+\/\d+\/\d+\.pbf$/.test(path)||path.startsWith('natural_earth/ne2sr/')&&tilePath(path.slice('natural_earth/ne2sr/'.length),'png',6);
+  const metadata=path==='styles/liberty'||path==='planet'||path==='backup_planet';
+  const allowed=metadata||/^sprites\/[a-zA-Z0-9_-]+\/[a-zA-Z0-9_@.-]+\.(json|png)$/.test(path)||/^fonts\/[^/]+\/\d+-\d+\.pbf$/.test(path)||/^(?:planet|backup_planet)\/[a-zA-Z0-9_.-]+\/\d+\/\d+\/\d+\.pbf$/.test(path)||path.startsWith('natural_earth/ne2sr/')&&tilePath(path.slice('natural_earth/ne2sr/'.length),'png',6);
   if(allowed)return {provider,url:'https://tiles.openfreemap.org/'+path,metadata};
  }
  return null;
